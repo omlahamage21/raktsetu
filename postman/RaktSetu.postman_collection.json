@@ -1,0 +1,420 @@
+{
+  "info": {
+    "name": "RaktSetu API",
+    "_postman_id": "a6a7d7c0-9bf2-4b28-8c28-collection",
+    "description": "Complete collection for RaktSetu Blood Bank Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Admin Login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/admin/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "admin", "login"]
+            }
+          }
+        },
+        {
+          "name": "Donor Register",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sample Donor\",\n  \"age\": 27,\n  \"gender\": \"Male\",\n  \"blood_group\": \"A+\",\n  \"contact\": \"9999999999\",\n  \"email\": \"newdonor@example.com\",\n  \"address\": \"Sample address\",\n  \"city\": \"Pune\",\n  \"state\": \"MH\",\n  \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/donor/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "donor", "register"]
+            }
+          }
+        },
+        {
+          "name": "Donor Login",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"rahul@example.com\",\n  \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/donor/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "donor", "login"]
+            }
+          }
+        },
+        {
+          "name": "Patient Login",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"suresh@example.com\",\n  \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/patient/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "patient", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Camps",
+      "item": [
+        {
+          "name": "List Camps",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/camps?status=upcoming&limit=6",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "camps"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "upcoming"
+                },
+                {
+                  "key": "limit",
+                  "value": "6"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Camp",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"camp_name\": \"City Blood Drive\",\n  \"date\": \"2025-01-10\",\n  \"start_time\": \"09:00\",\n  \"end_time\": \"16:00\",\n  \"location\": \"City Hall, Pune\",\n  \"organizer\": \"Rotary Club\",\n  \"description\": \"Annual mega drive\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/camps",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "camps"]
+            }
+          }
+        },
+        {
+          "name": "Update Camp",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"camp_name\": \"Updated Blood Drive\",\n  \"date\": \"2025-01-14\",\n  \"start_time\": \"10:00\",\n  \"end_time\": \"17:00\",\n  \"location\": \"Community Ground\",\n  \"organizer\": \"Red Cross\",\n  \"description\": \"Updated info\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/camps/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "camps", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Donors",
+      "item": [
+        {
+          "name": "List All Donors",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/donors",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "donors"]
+            }
+          }
+        },
+        {
+          "name": "Deactivate Donor",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/donors/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "donors", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stock",
+      "item": [
+        {
+          "name": "Stock Summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/stock",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "stock"]
+            }
+          }
+        },
+        {
+          "name": "Update Stock",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"blood_group\": \"O+\",\n  \"operation\": \"add\",\n  \"units\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/stock",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "stock"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hospital Requests",
+      "item": [
+        {
+          "name": "Submit Hospital Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hospital_name\": \"City Care Hospital\",\n  \"city\": \"Pune\",\n  \"state\": \"MH\",\n  \"address\": \"22 MG Road\",\n  \"email\": \"request@citycare.in\",\n  \"phone\": \"+911234567891\",\n  \"blood_group\": \"B+\",\n  \"units\": 3,\n  \"needed_by\": \"2025-01-05\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/hospitals/requests",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hospitals", "requests"]
+            }
+          }
+        },
+        {
+          "name": "Admin View Hospital Requests",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/hospital-requests",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "hospital-requests"]
+            }
+          }
+        },
+        {
+          "name": "Admin Update Hospital Request",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Approved\",\n  \"adminNotes\": \"Stock available\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/hospital-requests/1/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "hospital-requests", "1", "status"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Patient Requests",
+      "item": [
+        {
+          "name": "Admin View Patient Requests",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/requests",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "requests"]
+            }
+          }
+        },
+        {
+          "name": "Admin Update Patient Request",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Approved\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/requests/1/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "requests", "1", "status"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "authToken",
+      "value": ""
+    }
+  ]
+}
+
